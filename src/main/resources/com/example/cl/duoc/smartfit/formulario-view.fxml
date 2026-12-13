@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.cl.duoc.smartfit.FormularioController"
+      styleClass="fondo-principal" prefWidth="520">
+
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Membresia" styleClass="titulo-principal"/>
+
+    <Label text="Datos del Socio" styleClass="subtitulo"/>
+    <CheckBox fx:id="chkNuevoSocio" text="Registrar un socio nuevo" onAction="#cambiarModoSocio"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="160"/>
+            <ColumnConstraints prefWidth="300"/>
+        </columnConstraints>
+
+        <Label text="Socio existente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbSocios" prefWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="RUT (ej: 12345678-9):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre completo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreSocio" promptText="Nombre y apellido" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Correo electronico:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" promptText="correo@ejemplo.cl" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Telefono (9 digitos):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos de la Membresia" styleClass="subtitulo"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="160"/>
+            <ColumnConstraints prefWidth="300"/>
+        </columnConstraints>
+
+        <Label text="Codigo (MEM-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="MEM-1024" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de plan:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoPlan" prefWidth="300" onAction="#cambiarTipoPlan" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre del plan:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombrePlan" promptText="Ej: Plan Mensual Full" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de inicio:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFechaInicio" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Duracion (1 a 24 meses):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDuracion" promptText="1" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Tarifa base mensual ($):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTarifaBase" promptText="25000" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="300" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos Especificos del Plan" styleClass="subtitulo"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="160"/>
+            <ColumnConstraints prefWidth="300"/>
+        </columnConstraints>
+
+        <Label text="Sesiones semanales (1-7):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSesiones" promptText="3" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Modalidad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbModalidad" prefWidth="300" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Horas asesoria (1-40):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHorasAsesoria" promptText="10" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Enfoque:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEnfoque" prefWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#cancelar" styleClass="boton-secundario"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="boton-primario"/>
+    </HBox>
+
+</VBox>

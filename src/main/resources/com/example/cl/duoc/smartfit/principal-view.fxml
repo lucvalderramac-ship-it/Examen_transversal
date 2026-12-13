@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.cl.duoc.smartfit.PrincipalController"
+      styleClass="fondo-principal">
+
+    <padding>
+        <Insets top="18" right="20" bottom="18" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="barra-superior">
+        <Label text="Gimnasio SmartFit Puerto El Llano" styleClass="titulo-principal"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnNueva" text="Nueva Membresia" onAction="#abrirNuevaMembresia" styleClass="boton-primario"/>
+        <Button fx:id="btnEditar" text="Editar" onAction="#abrirEditarMembresia" styleClass="boton-secundario"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarMembresia" styleClass="boton-peligro"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Buscar:" styleClass="etiqueta"/>
+        <TextField fx:id="txtBuscar" promptText="Codigo MEM-0000, RUT o nombre de socio..." prefWidth="300"/>
+        <Label text="Tipo:" styleClass="etiqueta"/>
+        <ComboBox fx:id="cmbFiltroTipo" prefWidth="160"/>
+    </HBox>
+
+    <TableView fx:id="tablaMembresias" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="105"/>
+            <TableColumn fx:id="colTipo" text="Tipo Plan" prefWidth="115"/>
+            <TableColumn fx:id="colNombrePlan" text="Nombre Plan" prefWidth="155"/>
+            <TableColumn fx:id="colSocio" text="Socio" prefWidth="185"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+            <TableColumn fx:id="colCosto" text="Costo Total" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="24" styleClass="barra-indicadores">
+        <Label fx:id="lblTotalRegistros" text="Membresias registradas: 0" styleClass="indicador"/>
+        <Label fx:id="lblSumaCostos" text="Suma costo total: $0" styleClass="indicador"/>
+    </HBox>
+
+</VBox>
