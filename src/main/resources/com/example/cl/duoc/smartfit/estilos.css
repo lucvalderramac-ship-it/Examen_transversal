@@ -1,0 +1,45 @@
+.fondo-principal {
+    -fx-background-color: white;
+}
+
+.titulo-principal {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: darkorange;
+}
+
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: black;
+}
+
+.indicador {
+    -fx-font-weight: bold;
+}
+
+.boton-primario {
+    -fx-background-color: gold;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.boton-peligro {
+    -fx-background-color: lightcoral;
+    -fx-text-fill: black;
+}
+
+.estado-registrado {
+    -fx-background-color: lightblue;
+}
+
+.estado-activo {
+    -fx-background-color: lightgreen;
+}
+
+.estado-vencido {
+    -fx-background-color: khaki;
+}
+
+.estado-finalizado {
+    -fx-background-color: lightgray;
+}
